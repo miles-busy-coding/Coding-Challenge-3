@@ -43,7 +43,7 @@ def quadrature_transform(s, t, w, f):
     for i in range(len(s)):
         S=0
         for j in range(len(t)):
-            S+=w[j]*f[t[j]]*np.exp(-s[i]*t[j])
+            S+=w[j]*f(t[j])*np.exp(-s[i]*t[j])
         L.append(S)
     return L
 
