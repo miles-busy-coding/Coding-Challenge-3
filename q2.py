@@ -33,6 +33,12 @@ def reconstruction_errors(A, Fdelta, f, lambdas):
     Return the errors in a 1-D array in the same order as lambdas.
     """
     # YOUR CODE HERE
+    errors = []
+    for lam in lambdas:
+        f_rec = tikhonov(A, Fdelta, lam)
+        error = np.linalg.norm(f - f_rec) / np.linalg.norm(f)
+        errors.append(error)
+    return error
     raise NotImplementedError()
 
 
