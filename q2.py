@@ -38,7 +38,7 @@ def reconstruction_errors(A, Fdelta, f, lambdas):
         f_rec = tikhonov(A, Fdelta, lam)
         error = np.linalg.norm(f - f_rec) / np.linalg.norm(f)
         errors.append(error)
-    return error
+    return errors
     raise NotImplementedError()
 
 

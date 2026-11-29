@@ -11,6 +11,8 @@ def add_reverb(x, h):
     """Return all len(x) + len(h) - 1 samples of the full convolution.
     """
     # YOUR CODE HERE
+    y = []
+    for step in len(x)
     raise NotImplementedError()
 
 
