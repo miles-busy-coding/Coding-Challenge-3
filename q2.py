@@ -9,6 +9,7 @@ def inverse_transform(A, F):
     """Find the least-squares fit to F by solving A @ f_rec = F using np.linalg.solve.
     """
     # YOUR CODE HERE
+    return np.linalg.solve(A, F)
     raise NotImplementedError()
 
 
@@ -17,6 +18,8 @@ def tikhonov(A, F, lam):
     """Construct the augmented system and solve it with np.linalg.lstsq.
     """
     # YOUR CODE HERE
+    
+    return np.linalg.lstsq(B, b, rcond = None)[0]
     raise NotImplementedError()
 
 
