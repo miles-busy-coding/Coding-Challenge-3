@@ -57,7 +57,7 @@ def matrix_transform(s, t, w, f):
     for j in range(len(t)):
         f_samples[j] = f(t[j])
         for i in range(len(s)):
-            A[i, j] = w[j] * f(t[j]) * np.exp(-s[i] * t[j])
+            A[i, j] = w[j] * np.exp(-s[i] * t[j])
     F_i = A @ f_samples
 
     return A, f_samples, F_i
