@@ -18,7 +18,9 @@ def tikhonov(A, F, lam):
     """Construct the augmented system and solve it with np.linalg.lstsq.
     """
     # YOUR CODE HERE
-    
+    q = A.shape[1]
+    B = np.vstack([A, lam * np.eye(q)])
+    b = np.concatenate([F, np.zeros(q)])
     return np.linalg.lstsq(B, b, rcond = None)[0]
     raise NotImplementedError()
 
