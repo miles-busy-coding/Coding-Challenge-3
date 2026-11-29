@@ -32,7 +32,7 @@ def pulse_transform(s, T):
     """
     L=[]
     for i in range(len(s)):
-        L.append(1-np.exp(-s[i]*T))/s[i])
+        L.append((1-np.exp(-s[i]*T))/s[i])
     return L
 
 
