@@ -52,8 +52,16 @@ def quadrature_transform(s, t, w, f):
 # Each row of A uses one s value. Each column uses one time node.
 def matrix_transform(s, t, w, f):
     """Return (A, fvec, F), where fvec[j] = f(t[j]) and F = A @ fvec."""
-    # YOUR CODE HERE
-    raise NotImplementedError()
+    f_samples = np.zeros(len(t))
+    A = np.zeros((len(s), len(t)))
+    for j in range(len(t)):
+        f_samples[j] = f(t[j])
+        for i in range(len(s)):
+            A[i, j] = w[j] * f(t[j]) * np.exp(-s[i] * t[j])
+    F_i = A @ f_samples
+
+    return A, f_samples, F_i
+            
 
 
 def plot_exercises():
