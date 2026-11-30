@@ -31,12 +31,16 @@ def add_reverb(x, h):
 
 # Q3(a): represent the same convolution as a matrix product.
 def convolution_matrix(h, n):
-    """Return H with shape (n + len(h) - 1, n).
-
-    For any n-sample signal x, H @ x should match add_reverb(x, h).
-    """
-    # YOUR CODE HERE
-    raise NotImplementedError()
+    m = len(h)
+    H = np.zeros((n + m - 1, n))
+    for k in range(n + m - 1):
+        for c in range(n):
+            j = k - c              # the delay
+            if 0 <= j < m:
+                H[k, c] = h[j]
+    return H
+            
+    
 
 
 # Q3(b): use the Tikhonov solver from Q2 on the noisy recording.
