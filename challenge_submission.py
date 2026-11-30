@@ -12,6 +12,11 @@ def estimate_DH(X, Y):
     represents its distorted version.
     """
     # YOUR CODE HERE
+    import numpy as np
+    
+    numerator = np.sum(Y * np.conj(X), axis=1)
+    denominator = np.sum(np.abs(X) ** 2, axis=1) + 1e-8
+    return numerator / denominator
     raise NotImplementedError("Complete estimate_DH to fit the training clips.")
 
 
