@@ -10,23 +10,17 @@ from q2 import tikhonov
 def add_reverb(x, h):
     """Return all len(x) + len(h) - 1 samples of the full convolution.
     """
-    y = []
-    for step in range(len(x) + len(h) - 1):
+
+    n, m = len(x), len(h)
+    y = np.zeros(n + m - 1)
+    for step in range(n + m - 1):
         S = 0
-        for j in range(step):
-            if (j > len(h) - 1):
-                k = 0
-            else:
-                k = j
-            if(max(step - j, 0)>len(x)-1):
-                s=0
-            else:
-                s=max(step - j, 0)
-            S += x[s] * h[k]
-        y.append(S)
-
+        for j in range(m):  # delay, 0..m-1
+            s = step - j  # input index
+            if 0 <= s < n:  # otherwise x is zero: skip
+                S += h[j] * x[s]
+        y[step] = S
     return y
-
 
 
 # Q3(a): represent the same convolution as a matrix product.
@@ -35,12 +29,10 @@ def convolution_matrix(h, n):
     H = np.zeros((n + m - 1, n))
     for k in range(n + m - 1):
         for c in range(n):
-            j = k - c              # the delay
+            j = k - c  # the delay
             if 0 <= j < m:
                 H[k, c] = h[j]
     return H
-            
-    
 
 
 # Q3(b): use the Tikhonov solver from Q2 on the noisy recording.
@@ -102,7 +94,7 @@ def simulate_recording(x, sample_rate, noise_frequency=None):
         time = np.arange(len(y)) / sample_rate
         noise = np.sin(2 * np.pi * noise_frequency * time)
     # Give each noise source the same root-mean-square amplitude.
-    noise_rms = np.sqrt(np.mean(noise**2))
+    noise_rms = np.sqrt(np.mean(noise ** 2))
     return H, y, 0.03 * np.std(y) * noise / noise_rms
 
 
@@ -150,4 +142,4 @@ if __name__ == "__main__":
     check_matrix()
     x, sample_rate = short_audio(wav_path=None)
     # For Q3(c), run once with noise_frequency=250 and once with noise_frequency=500.
-    explore_inverse(x, sample_rate, lam=0.01, noise_frequency=None)
+    explore_inverse(x, sample_rate, lam=0.01, noise_frequency=500)
