@@ -14,9 +14,18 @@ def estimate_DH(X, Y):
     # YOUR CODE HERE
     import numpy as np
     
-    numerator = np.sum(Y * np.conj(X), axis=1)
-    denominator = np.sum(np.abs(X) ** 2, axis=1) + 1e-8
-    return numerator / denominator
+    num_freqs, num_clips = X.shape
+    d = np.zeros(num_freqs, dtype=complex)
+    
+    for i in range(num_freqs):
+        fit, magnitude_squared_sum = 0.0, 0.0
+        for j in range(num_clips):
+            fit += Y[i, j] * np.conj(X[i, j])
+            magnitude_squared_sum += np.abs(X[i, j]) ** 2
+        d[i] = fit / magnitude_squared_sum
+    
+    
+    return d
     raise NotImplementedError("Complete estimate_DH to fit the training clips.")
 
 
