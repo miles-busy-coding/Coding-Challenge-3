@@ -46,8 +46,7 @@ def convolution_matrix(h, n):
 # Q3(b): use the Tikhonov solver from Q2 on the noisy recording.
 def reconstruct_signal(H, ydelta, lam):
     """The recovered signal has one sample per column of H."""
-    # YOUR CODE HERE
-    raise NotImplementedError()
+    return tikhonov(H, ydelta, lam)
 
 
 def check_matrix():
