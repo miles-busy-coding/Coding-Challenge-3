@@ -12,8 +12,17 @@ def add_reverb(x, h):
     """
     # YOUR CODE HERE
     y = []
-    for step in len(x)
-    raise NotImplementedError()
+    for step in (len(x)+len(h)-1):
+        S=0
+        for j in range(step):
+            if(j>len(x)-1): 
+                k=0
+            else:
+                k=j
+            S+=x[max(step-j,0)]*h[k]
+         y.append(S)
+        
+    return y
 
 
 # Q3(a): represent the same convolution as a matrix product.
